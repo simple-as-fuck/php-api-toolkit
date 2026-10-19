@@ -22,6 +22,7 @@ use SimpleAsFuck\ApiToolkit\Data\Client\InternalServerErrorApiException;
 use SimpleAsFuck\ApiToolkit\Data\Client\NotFoundApiException;
 use SimpleAsFuck\ApiToolkit\Data\Client\ServiceUnavailableApiException;
 use SimpleAsFuck\ApiToolkit\Data\Client\StreamRules;
+use SimpleAsFuck\ApiToolkit\Data\Client\TooManyRequestsApiException;
 use SimpleAsFuck\ApiToolkit\Data\Client\UnauthorizedApiException;
 use SimpleAsFuck\ApiToolkit\Data\Common\ProblemDetail;
 use SimpleAsFuck\ApiToolkit\Factory\Client\ParseResponseException;
@@ -282,6 +283,8 @@ class ApiClient
                     HttpCodes::HTTP_NOT_FOUND => throw new NotFoundApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
                     HttpCodes::HTTP_CONFLICT => throw new ConflictApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
                     HttpCodes::HTTP_GONE => throw new GoneApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
+                    /** @todo use HttpCodes when available */
+                    429 => throw new TooManyRequestsApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
                     HttpCodes::HTTP_INTERNAL_SERVER_ERROR => throw new InternalServerErrorApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
                     HttpCodes::HTTP_SERVICE_UNAVAILABLE => throw new ServiceUnavailableApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
                     default => throw new ResponseApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception, $response->getStatusCode()), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),

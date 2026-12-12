@@ -269,7 +269,7 @@ if ($shitHappens) {
         'Shit Happens',
         new \SimpleAsFuck\ApiToolkit\Data\Common\ProblemDetail(
             'https://shit-happens.wtf/error',
-            418,
+            \SimpleAsFuck\HttpCodes\Data\HttpCode::IAmATeapot->value,
             'Shit happens',
             'Developers are looking for some shit in their code.',
             '/error/418',
@@ -277,7 +277,7 @@ if ($shitHappens) {
         (object) ['wtf' => 418],
         internalMessage: 'Shit Happens, enjoy looking for what happens in the code.'
     );
-    //throw new \Symfony\Component\HttpKernel\Exception\HttpException(418, 'Shit Happens'),
+    //throw new \Symfony\Component\HttpKernel\Exception\HttpException(\SimpleAsFuck\HttpCodes\Data\HttpCode::IAmATeapot->value, 'Shit Happens'),
 }
 
 // end of your action
@@ -288,8 +288,12 @@ if ($shitHappens) {
  */
 
 // response with one object
-$response = \SimpleAsFuck\ApiToolkit\Factory\Server\ResponseFactory::makeObject($yourDataForResponseBody, $transformer, \Kayex\HttpCodes::HTTP_OK);
-//$response = \SimpleAsFuck\ApiToolkit\Factory\Symfony\ResponseFactory::makeObject($yourDataForResponseBody, $transformer, \Kayex\HttpCodes::HTTP_OK);
+$response = \SimpleAsFuck\ApiToolkit\Factory\Server\ResponseFactory::makeObject(
+//$response = \SimpleAsFuck\ApiToolkit\Factory\Symfony\ResponseFactory::makeObject(
+    $yourDataForResponseBody,
+    $transformer,
+    \SimpleAsFuck\HttpCodes\Data\HttpCode::Ok->value,
+);
 
 // response with some array or collection (avoiding out of memory problem recommended some lazy loading iterator)
 $response = \SimpleAsFuck\ApiToolkit\Factory\Server\ResponseFactory::makeArray(new \ArrayIterator([$yourDataForResponseBody]), $transformer);
@@ -362,7 +366,7 @@ catch (\Throwable $exception) {
         // with enabled debug json object also contains trace property with exception stacktrace
         // and json object contains https://datatracker.ietf.org/doc/html/rfc9457#name-status property always with 500 http code
         new \SimpleAsFuck\ApiToolkit\Service\Server\ExceptionTransformer($configRepository),
-        \Kayex\HttpCodes::HTTP_INTERNAL_SERVER_ERROR
+        \SimpleAsFuck\HttpCodes\Data\HttpCode::InternalServerError->value,
     );
 }
 

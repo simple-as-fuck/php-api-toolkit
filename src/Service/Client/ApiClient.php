@@ -9,7 +9,6 @@ use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Exception\TransferException;
 use GuzzleHttp\Psr7\Utils;
 use GuzzleHttp\RequestOptions;
-use Kayex\HttpCodes;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use SimpleAsFuck\ApiToolkit\Data\Client\ApiException;
@@ -36,6 +35,7 @@ use SimpleAsFuck\ApiToolkit\Service\Common\ProblemDetailTransformer;
 use SimpleAsFuck\ApiToolkit\Service\Transformation\Transformer;
 use SimpleAsFuck\ApiToolkit\Service\Webhook\ParamsTransformer;
 use SimpleAsFuck\ApiToolkit\Service\Webhook\WebhookTransformer;
+use SimpleAsFuck\HttpCodes\Data\HttpCode;
 use SimpleAsFuck\Validator\Factory\Json;
 use SimpleAsFuck\Validator\Rule\ArrayRule\ArrayRule;
 use SimpleAsFuck\Validator\Rule\Object\ObjectRule;
@@ -277,15 +277,15 @@ class ApiClient
                 $statusCode = $problemDetail->status ?? $response->getStatusCode();
 
                 match ($response->getStatusCode()) {
-                    HttpCodes::HTTP_BAD_REQUEST => throw new BadRequestApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
-                    HttpCodes::HTTP_UNAUTHORIZED => throw new UnauthorizedApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
-                    HttpCodes::HTTP_FORBIDDEN => throw new ForbiddenApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
-                    HttpCodes::HTTP_NOT_FOUND => throw new NotFoundApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
-                    HttpCodes::HTTP_CONFLICT => throw new ConflictApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
-                    HttpCodes::HTTP_GONE => throw new GoneApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
-                    HttpCodes::HTTP_TOO_MANY_REQUESTS => throw new TooManyRequestsApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
-                    HttpCodes::HTTP_INTERNAL_SERVER_ERROR => throw new InternalServerErrorApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
-                    HttpCodes::HTTP_SERVICE_UNAVAILABLE => throw new ServiceUnavailableApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
+                    HttpCode::BadRequest->value => throw new BadRequestApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
+                    HttpCode::Unauthorized->value => throw new UnauthorizedApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
+                    HttpCode::Forbidden->value => throw new ForbiddenApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
+                    HttpCode::NotFound->value => throw new NotFoundApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
+                    HttpCode::Conflict->value => throw new ConflictApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
+                    HttpCode::Gone->value => throw new GoneApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
+                    HttpCode::TooManyRequests->value => throw new TooManyRequestsApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
+                    HttpCode::InternalServerError->value => throw new InternalServerErrorApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
+                    HttpCode::ServiceUnavailable->value => throw new ServiceUnavailableApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
                     default => throw new ResponseApiException($this->buildExceptionMessage($promise, $problemDetail, $errorObject, $exception, $response->getStatusCode()), $statusCode, $promise->request, $response, $problemDetail, $errorObject, $exception),
                 };
             }

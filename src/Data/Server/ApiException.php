@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace SimpleAsFuck\ApiToolkit\Data\Server;
 
-use Kayex\HttpCodes;
 use SimpleAsFuck\ApiToolkit\Data\Common\ProblemDetail;
+use SimpleAsFuck\HttpCodes\Data\HttpCode;
 
 class ApiException extends \RuntimeException
 {
@@ -17,7 +17,7 @@ class ApiException extends \RuntimeException
      */
     public function __construct(
         ?string $message = null,
-        private readonly ProblemDetail|int $problemDetail = HttpCodes::HTTP_INTERNAL_SERVER_ERROR,
+        private readonly ProblemDetail|int $problemDetail = HttpCode::InternalServerError->value,
         private readonly ?object $problemDetailExtensions = null,
         private readonly ?string $internalMessage = null,
         ?\Throwable $previous = null
@@ -25,7 +25,7 @@ class ApiException extends \RuntimeException
         if (is_int($problemDetail)) {
             $code = $problemDetail;
         } else {
-            $code = $problemDetail->status ?? HttpCodes::HTTP_INTERNAL_SERVER_ERROR;
+            $code = $problemDetail->status ?? HttpCode::InternalServerError->value;
         }
 
         parent::__construct($message ?? '', $code, $previous);

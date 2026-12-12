@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace SimpleAsFuck\ApiToolkit\Factory\Symfony;
 
-use Kayex\HttpCodes;
 use SimpleAsFuck\ApiToolkit\Service\Transformation\Transformer;
+use SimpleAsFuck\HttpCodes\Data\HttpCode;
 use Symfony\Bridge\PsrHttpMessage\Factory\HttpFoundationFactory;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -20,7 +20,7 @@ final class ResponseFactory
      * @param int<100,505> $code
      * @param array<non-empty-string, string|array<string>> $headers
      */
-    public static function makeObject(mixed $body, ?Transformer $transformer = null, int $code = HttpCodes::HTTP_OK, array $headers = []): Response
+    public static function makeObject(mixed $body, ?Transformer $transformer = null, int $code = HttpCode::Ok->value, array $headers = []): Response
     {
         $factory = new HttpFoundationFactory();
         return $factory->createResponse(\SimpleAsFuck\ApiToolkit\Factory\Server\ResponseFactory::makeObject($body, $transformer, $code, $headers));
@@ -33,7 +33,7 @@ final class ResponseFactory
      * @param int<100,505> $code
      * @param array<non-empty-string, string|array<string>> $headers
      */
-    public static function makeArray(iterable $body, ?Transformer $transformer = null, int $code = HttpCodes::HTTP_OK, array $headers = []): StreamedResponse
+    public static function makeArray(iterable $body, ?Transformer $transformer = null, int $code = HttpCode::Ok->value, array $headers = []): StreamedResponse
     {
         if (! $body instanceof \Iterator) {
             $body = self::iterableToIterator($body);
@@ -54,7 +54,7 @@ final class ResponseFactory
     public static function makeArrayAssoc(
         iterable $body,
         ?Transformer $transformer = null,
-        int $code = HttpCodes::HTTP_OK,
+        int $code = HttpCode::Ok->value,
         array $headers = [],
     ): StreamedResponse {
         if (! $body instanceof \Iterator) {
@@ -73,7 +73,7 @@ final class ResponseFactory
      * @param int<100,505> $code
      * @param array<non-empty-string, string|array<string>> $headers
      */
-    public static function makeStream(iterable $body, ?Transformer $transformer = null, int $code = HttpCodes::HTTP_OK, array $headers = []): StreamedResponse
+    public static function makeStream(iterable $body, ?Transformer $transformer = null, int $code = HttpCode::Ok->value, array $headers = []): StreamedResponse
     {
         if (! $body instanceof \Iterator) {
             $body = self::iterableToIterator($body);

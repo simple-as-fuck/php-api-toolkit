@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace SimpleAsFuck\ApiToolkit\Factory\Server;
 
-use Kayex\HttpCodes;
 use Psr\Http\Message\ResponseInterface;
 use SimpleAsFuck\ApiToolkit\Data\Server\Response;
 use SimpleAsFuck\ApiToolkit\Model\Webhook\Result;
 use SimpleAsFuck\ApiToolkit\Service\Transformation\Transformer;
 use SimpleAsFuck\ApiToolkit\Service\Webhook\ResultTransformer;
+use SimpleAsFuck\HttpCodes\Data\HttpCode;
 
 final class ResponseFactory
 {
@@ -17,7 +17,7 @@ final class ResponseFactory
      * @param int<100,505> $code
      * @param array<non-empty-string, string|array<string>> $headers
      */
-    public static function make(int $code = HttpCodes::HTTP_OK, array $headers = []): Response
+    public static function make(int $code = HttpCode::Ok->value, array $headers = []): Response
     {
         return new Response(new \GuzzleHttp\Psr7\Response($code, $headers));
     }
@@ -30,7 +30,7 @@ final class ResponseFactory
      * @param int<100,505> $code
      * @param array<non-empty-string, string|array<string>> $headers
      */
-    public static function makeObject(mixed $body, ?Transformer $transformer = null, int $code = HttpCodes::HTTP_OK, array $headers = []): ResponseInterface
+    public static function makeObject(mixed $body, ?Transformer $transformer = null, int $code = HttpCode::Ok->value, array $headers = []): ResponseInterface
     {
         return self::make($code, $headers)->withJson()->nullable($body, $transformer);
     }
@@ -42,7 +42,7 @@ final class ResponseFactory
      * @param int<100,505> $code
      * @param array<non-empty-string, string|array<string>> $headers
      */
-    public static function makeArray(\Iterator $body, ?Transformer $transformer = null, int $code = HttpCodes::HTTP_OK, array $headers = []): ResponseInterface
+    public static function makeArray(\Iterator $body, ?Transformer $transformer = null, int $code = HttpCode::Ok->value, array $headers = []): ResponseInterface
     {
         return self::make($code, $headers)->withJson()->array()->of($body, $transformer);
     }
@@ -54,7 +54,7 @@ final class ResponseFactory
      * @param int<100,505> $code
      * @param array<non-empty-string, string|array<string>> $headers
      */
-    public static function makeArrayAssoc(\Iterator $body, ?Transformer $transformer = null, int $code = HttpCodes::HTTP_OK, array $headers = []): ResponseInterface
+    public static function makeArrayAssoc(\Iterator $body, ?Transformer $transformer = null, int $code = HttpCode::Ok->value, array $headers = []): ResponseInterface
     {
         return self::make($code, $headers)->withJson()->arrayAssoc()->of($body, $transformer);
     }
@@ -66,7 +66,7 @@ final class ResponseFactory
      * @param int<100,505> $code
      * @param array<non-empty-string, string|array<string>> $headers
      */
-    public static function makeStream(\Iterator $body, ?Transformer $transformer = null, int $code = HttpCodes::HTTP_OK, array $headers = []): ResponseInterface
+    public static function makeStream(\Iterator $body, ?Transformer $transformer = null, int $code = HttpCode::Ok->value, array $headers = []): ResponseInterface
     {
         return self::make($code, $headers)->withJsonl()->of($body, $transformer);
     }
@@ -76,6 +76,6 @@ final class ResponseFactory
      */
     public static function makeWebhookResult(bool $stopDispatching = false, array $headers = []): ResponseInterface
     {
-        return self::makeObject(new Result($stopDispatching), new ResultTransformer(), HttpCodes::HTTP_OK, $headers);
+        return self::makeObject(new Result($stopDispatching), new ResultTransformer(), HttpCode::Ok->value, $headers);
     }
 }
